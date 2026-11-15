@@ -3,8 +3,8 @@ const MANAGED = "data-mbm-managed";
 const HIDDEN = "data-mbm-hidden";
 const OWNED = [MANAGED, HIDDEN, "data-mbm-highlight", "data-mbm-excluded", "data-mbm-reordering"];
 const VARIABLES = ["--mbm-left", "--mbm-top"];
-const FORWARDED_EVENTS = ["mousedown", "mouseup", "click", "dblclick", "contextmenu",
-    "mouseover", "mouseout", "mouseenter", "mouseleave"];
+const FORWARDED_EVENTS = ["mousedown", "mouseup", "click", "dblclick", "contextmenu"];
+const originalHoverBounds = new WeakMap();
 
 export function attached(element) {
     if (!element) return false;
@@ -28,6 +28,29 @@ function computed(element) { return getComputedStyle(element) || {}; }
 function contains(parent, child) {
     for (let current = child; current; current = current.parentElement) if (current === parent) return true;
     return false;
+}
+
+function dispatchMouse(target, type, bubbles, event = {}) {
+    const forwarded = document.createEvent("MouseEvent");
+    forwarded.initMouseEvent(type, bubbles, event.cancelable ?? false, null,
+        event.detail ?? 0, event.screenX ?? 0, event.screenY ?? 0, event.clientX ?? 0, event.clientY ?? 0,
+        !!event.ctrlKey, !!event.altKey, !!event.shiftKey, !!event.metaKey, event.button ?? 0, null);
+    target.dispatchEvent(forwarded);
+}
+
+function hoverAnchors(button) {
+    // The source button already has dock coordinates. Some tooltips instead
+    // measure a wrapper that still sits in the original toolbar.
+    const anchors = [button];
+    for (let parent = button.parentElement; parent && !parent.hasAttribute("data-mbm-scope") &&
+        parent.children.length === 1; parent = parent.parentElement) anchors.push(parent);
+    return anchors;
+}
+
+function leaveAnchors(anchors, event) {
+    const target = anchors.find(attached) ?? anchors[0];
+    dispatchMouse(target, "mouseout", true, event);
+    for (const anchor of anchors) dispatchMouse(anchor, "mouseleave", false, event);
 }
 
 export function hash(value) {
@@ -119,7 +142,7 @@ function eligible(button, scope, launcherRoot = null) {
     if (rect.width < 12 || rect.height < 12 || rect.width > 96 || rect.height > 96) return false;
     // GameTopLeft is also used for windows. Do not grab their action buttons.
     for (let parent = button.parentElement; parent && parent !== scope && parent !== launcherRoot; parent = parent.parentElement) {
-        const bounds = parent.getBoundingClientRect();
+        const bounds = (originalHoverBounds.get(parent) ?? parent.getBoundingClientRect).call(parent);
         if (bounds.height > 112 ||
             parent.querySelector("input, select, textarea, [role=slider]")) return false;
     }
@@ -145,7 +168,7 @@ function positioningContext(carrier) {
             /transform|perspective|filter/.test(style.willChange || ""))) block = parent;
     }
     if (!block) return { left: 0, top: 0, scaleX: 1, scaleY: 1 };
-    const rect = block.getBoundingClientRect();
+    const rect = (originalHoverBounds.get(block) ?? block.getBoundingClientRect).call(block);
     const width = Number(block.offsetWidth);
     const height = Number(block.offsetHeight);
     if (!(width > 0 && height > 0)) return null;
@@ -217,6 +240,7 @@ export class DockController {
         this.items = [];
         this.renderedItems = [];
         this.previews = new Map();
+        this.hover = null;
         this.open = false;
         this.page = 0;
         this.highlighted = null;
@@ -283,8 +307,10 @@ export class DockController {
             this.refresh();
         };
         this.reorderBlur = () => this.finishReorder();
+        this.hoverBlur = () => this.endHover();
         document.addEventListener("mousemove", this.reorderMove, true);
         window.addEventListener("blur", this.reorderBlur);
+        window.addEventListener("blur", this.hoverBlur);
         this.editEvents = ["mousedown", "mouseup", "click", "dblclick", "contextmenu"];
         for (const event of this.editEvents) document.addEventListener(event, this.editEvent, true);
         this.request = () => {
@@ -482,23 +508,62 @@ export class DockController {
             context };
     }
 
+    startHover(preview, event) {
+        const { carrier, source } = preview;
+        if (this.hover?.preview === preview || !this.open || !attached(source) || source.disabled ||
+            preview.excluded || this.config.selecting || carrier.getAttribute(HIDDEN) === "true") return;
+        this.endHover();
+        const anchors = hoverAnchors(source);
+        const rect = () => carrier.getBoundingClientRect();
+        const geometry = [];
+        for (const anchor of anchors.slice(1)) {
+            const original = Object.getOwnPropertyDescriptor(anchor, "getBoundingClientRect");
+            if (original ? !original.configurable : !Object.isExtensible(anchor)) continue;
+            const getBounds = anchor.getBoundingClientRect;
+            Object.defineProperty(anchor, "getBoundingClientRect",
+                { configurable: true, writable: true, enumerable: original?.enumerable ?? false, value: rect });
+            originalHoverBounds.set(anchor, getBounds);
+            geometry.push({ anchor, original });
+        }
+        this.hover = { preview, anchors, geometry, rect };
+        dispatchMouse(source, "mouseover", true, event);
+        for (const anchor of anchors.slice().reverse()) dispatchMouse(anchor, "mouseenter", false, event);
+    }
+
+    endHover(event) {
+        if (!this.hover) return;
+        const { anchors, geometry, rect } = this.hover;
+        this.hover = null;
+        for (const { anchor, original } of geometry) {
+            originalHoverBounds.delete(anchor);
+            if (anchor.getBoundingClientRect !== rect) continue;
+            if (original) Object.defineProperty(anchor, "getBoundingClientRect", original);
+            else delete anchor.getBoundingClientRect;
+        }
+        leaveAnchors(anchors, event);
+    }
+
     dockButton(item, excluded) {
         // Paint next to the launcher while leaving the source in its React tree.
         const display = this.preview(item);
         const preview = this.previews.get(item.id);
         if (!preview.source) {
+            const enter = event => {
+                if (!contains(display.carrier, event.relatedTarget)) this.startHover(preview, event);
+            };
+            const leave = event => {
+                if (this.hover?.preview === preview && !contains(display.carrier, event.relatedTarget))
+                    this.endHover(event);
+            };
+            for (const type of ["mouseover", "mouseenter"]) display.carrier.addEventListener(type, enter);
+            for (const type of ["mouseout", "mouseleave"]) display.carrier.addEventListener(type, leave);
+            display.carrier.addEventListener("mousemove", event => this.startHover(preview, event));
             for (const type of FORWARDED_EVENTS) {
                 display.carrier.addEventListener(type, event => {
                     const source = preview.source;
                     if (!attached(source) || source.disabled || preview.excluded ||
                         this.config.selecting || display.carrier.getAttribute(HIDDEN) === "true") return;
-                    if ((type === "mouseover" || type === "mouseout") &&
-                        contains(display.carrier, event.relatedTarget)) return;
-                    const forwarded = document.createEvent("MouseEvent");
-                    forwarded.initMouseEvent(type, event.bubbles, event.cancelable, null,
-                        event.detail, event.screenX, event.screenY, event.clientX, event.clientY,
-                        event.ctrlKey, event.altKey, event.shiftKey, event.metaKey, event.button, null);
-                    source.dispatchEvent(forwarded);
+                    dispatchMouse(source, type, event.bubbles, event);
                     event.preventDefault();
                     event.stopPropagation();
                 });
@@ -538,7 +603,10 @@ export class DockController {
     }
 
     refresh() {
-        if (this.stopped || !attached(this.anchor)) return;
+        if (this.stopped || !attached(this.anchor)) {
+            this.endHover();
+            return;
+        }
         const previous = new Map(this.items.map(item => [item.button, item]));
         const items = [];
         const duplicates = new Map();
@@ -587,6 +655,14 @@ export class DockController {
         const highlighted = items.find(item => item.id === this.highlighted);
         const originals = this.config.enabled && this.config.selecting ? items.filter(item => item.supported) : included;
         const previewIds = new Set(originals.map(item => item.id));
+        if (this.hover) {
+            const { preview, anchors } = this.hover;
+            const currentAnchors = hoverAnchors(preview.source);
+            if (!this.open || this.config.selecting || preview.source.disabled ||
+                !included.some(item => item.button === preview.source && this.previews.get(item.id) === preview) ||
+                currentAnchors.length !== anchors.length || currentAnchors.some((anchor, i) => anchor !== anchors[i]))
+                this.endHover();
+        }
         // Excluded originals return to their native toolbar in both modes.
         this.restore(new Set([...included.map(item => item.carrier), ...Array.from(this.previews)
             .filter(([id]) => previewIds.has(id)).map(([, preview]) => preview.carrier)]));
@@ -615,12 +691,18 @@ export class DockController {
             const left = layout.left + (Math.max(0, local) % layout.columns) * cell + (cell - rect.width) / 2;
             const top = layout.top + Math.floor(Math.max(0, local) / layout.columns) * cell + (cell - rect.height) / 2;
             const hidden = !this.open || local < 0 || local >= layout.capacity;
+            if (this.hover?.preview.carrier === item.carrier &&
+                (hidden || Math.abs(left - rect.left) > 0.5 || Math.abs(top - rect.top) > 0.5)) this.endHover();
             this.placeButton(item, left, top, hidden);
             item.carrier.setAttribute("data-mbm-reordering", String(item.id === this.reordering));
             item.carrier.setAttribute("data-mbm-excluded", String(!!this.config.selecting && excluded.has(item.id)));
             if (!excluded.has(item.id)) {
                 const original = originals[index];
                 const sourceRect = original.carrier.getBoundingClientRect();
+                if (original.carrier.getAttribute(HIDDEN) !== "true") {
+                    const anchors = hoverAnchors(original.carrier);
+                    if (anchors.some(anchor => anchor.matches?.(":hover"))) leaveAnchors(anchors);
+                }
                 this.placeButton(original, left + (rect.width - sourceRect.width) / 2,
                     top + (rect.height - sourceRect.height) / 2, true);
             }
@@ -647,8 +729,10 @@ export class DockController {
 
     stop() {
         this.finishReorder();
+        this.endHover();
         document.removeEventListener("mousemove", this.reorderMove, true);
         window.removeEventListener("blur", this.reorderBlur);
+        window.removeEventListener("blur", this.hoverBlur);
         this.stopped = true;
         clearInterval(this.timer);
         cancelAnimationFrame(this.frame);

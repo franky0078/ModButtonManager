@@ -70,7 +70,7 @@
     <ChangeLog>
 		Latest Changes:
 
-		- fixed collected mod buttons appearing on top of open game UI windows
+		- fixed tooltip dont disappear when hovering over a button in the manager
 	</ChangeLog>
     <AccessLevel Value="Public" />
 
