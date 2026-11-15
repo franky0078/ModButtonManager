@@ -65,12 +65,13 @@
     <Screenshot Value="Properties/Screenshot10.jpg" />-->
 	
     <Tag Value="Code Mod" />
-    <ModVersion Value="1.0.1" />
+    <ModVersion Value="1.0.2" />
     <GameVersion Value="1.6.*" />
     <ChangeLog>
 		Latest Changes:
 
 		- fixed tooltip dont disappear when hovering over a button in the manager
+		- fixed button hover state
 	</ChangeLog>
     <AccessLevel Value="Public" />
 

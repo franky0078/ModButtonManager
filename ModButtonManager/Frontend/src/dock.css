@@ -16,6 +16,10 @@
 }
 [data-mbm-highlight="true"] { outline: 3rem solid #62d3ff !important; outline-offset: 2rem; }
 [data-mbm-excluded="true"] { opacity: 0.4 !important; }
+/* Copied launcher backgrounds are inline. Tint them under the icon on hover. */
+[data-mbm-hoverable="true"]:hover > * {
+    box-shadow: inset 0 0 0 100rem rgba(255, 255, 255, 0.12) !important;
+}
 .mbm-ui { pointer-events: none; font-size: 14rem; color: #edf6ff; }
 .mbm-ui, .mbm-ui *, .mbm-editor, .mbm-editor * { box-sizing: border-box; }
 .mbm-ui button, .mbm-ui input, .mbm-editor-body button {

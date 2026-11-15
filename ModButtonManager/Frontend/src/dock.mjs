@@ -616,7 +616,7 @@ export class DockController {
         if (scopes.length !== this.scopes.length || scopes.some((scope, i) => scope !== this.scopes[i])) {
             this.observer?.disconnect();
             for (const scope of scopes) this.observer?.observe(scope, { childList: true, subtree: true, attributes: true,
-                attributeFilter: ["class", "style", "hidden", "aria-hidden"] });
+                attributeFilter: ["class", "style", "hidden", "aria-hidden", "disabled", "aria-disabled"] });
             this.scopes = scopes;
         }
         for (const scope of scopes) {
@@ -694,10 +694,14 @@ export class DockController {
             if (this.hover?.preview.carrier === item.carrier &&
                 (hidden || Math.abs(left - rect.left) > 0.5 || Math.abs(top - rect.top) > 0.5)) this.endHover();
             this.placeButton(item, left, top, hidden);
-            item.carrier.setAttribute("data-mbm-reordering", String(item.id === this.reordering));
-            item.carrier.setAttribute("data-mbm-excluded", String(!!this.config.selecting && excluded.has(item.id)));
-            if (!excluded.has(item.id)) {
-                const original = originals[index];
+            const original = originals[index];
+            const reordering = item.id === this.reordering;
+            const excludedFromDock = excluded.has(item.id);
+            item.carrier.setAttribute("data-mbm-reordering", String(reordering));
+            item.carrier.setAttribute("data-mbm-excluded", String(!!this.config.selecting && excludedFromDock));
+            item.carrier.setAttribute("data-mbm-hoverable", String(!hidden && !excludedFromDock && !reordering &&
+                !original.button.disabled && original.button.getAttribute("aria-disabled") !== "true"));
+            if (!excludedFromDock) {
                 const sourceRect = original.carrier.getBoundingClientRect();
                 if (original.carrier.getAttribute(HIDDEN) !== "true") {
                     const anchors = hoverAnchors(original.carrier);
