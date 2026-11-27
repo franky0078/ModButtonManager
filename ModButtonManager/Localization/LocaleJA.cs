@@ -67,6 +67,23 @@ namespace ModButtonManager.Localization
             { "Show button count", "ボタン数を表示" },
             { "Show the number of collected mod buttons on the launcher buttons.", "まとめボタンに、まとめたMODボタンの数を表示します。" },
             { "Above", "上" },
+            { "List view", "リスト表示" },
+            { "Show the collected buttons as a list with icon and name. Each column holds up to 10 entries.", "まとめたボタンをアイコンと名前のリストで表示します。各列は最大10項目です。" },
+            { "Mark open mod windows", "開いているMODウィンドウを表示" },
+            { "Show a dot on buttons whose mod window is open, and the number of open windows on the closed launcher. Works when the mod marks its button as active.", "MODのウィンドウが開いているボタンに点を表示し、閉じたまとめボタンには開いているウィンドウの数を表示します。MODがボタンをアクティブとして示している場合に機能します。" },
+            { "Open mod windows", "開いているMODウィンドウ" },
+            { "Groups", "グループ" },
+            { "Each group appears as a folder in the dock; a click unfolds its buttons. Assign buttons with the group field in the button list on the right.", "各グループはドック内にフォルダーとして表示され、クリックするとボタンが展開されます。右側のボタンリストのグループ欄でボタンを割り当てます。" },
+            { "Group name", "グループ名" },
+            { "Add group", "グループを追加" },
+            { "Remove group", "グループを削除" },
+            { "Group", "グループ" },
+            { "No group", "グループなし" },
+            { "Change group", "グループを変更" },
+            { "Rename", "名前を変更" },
+            { "Letters of the group name shown on the folder (0–7)", "フォルダーに表示するグループ名の文字数（0～7）" },
+            { "Left launcher", "左のまとめボタン" },
+            { "Right launcher", "右のまとめボタン" },
         };
     }
 }

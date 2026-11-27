@@ -37,6 +37,10 @@ namespace ModButtonManager.Settings
                 "Use one button for all mod launchers, or separate buttons for left and right. Each position is saved separately.");
             Option(entries, nameof(Setting.ShowButtonCount), "Show button count",
                 "Show the number of collected mod buttons on the launcher buttons.");
+            Option(entries, nameof(Setting.ListView), "List view",
+                "Show the collected buttons as a list with icon and name. Each column holds up to 10 entries.");
+            Option(entries, nameof(Setting.ShowActiveIndicator), "Mark open mod windows",
+                "Show a dot on buttons whose mod window is open, and the number of open windows on the closed launcher. Works when the mod marks its button as active.");
             Option(entries, nameof(Setting.Rows), "Rows",
                 "Arrange collected buttons in 1 to 10 rows. Large collections use pages.");
             Option(entries, nameof(Setting.IncludeTopLeft), "Also collect top-left mod buttons",
@@ -82,6 +86,21 @@ namespace ModButtonManager.Settings
             UI(entries, "Previous", "Previous page");
             UI(entries, "Next", "Next page");
             UI(entries, "Generic", "Mod button");
+            UI(entries, "ListView", "List view");
+            UI(entries, "ShowActive", "Mark open mod windows");
+            UI(entries, "ActiveCount", "Open mod windows");
+            UI(entries, "Groups", "Groups");
+            UI(entries, "GroupsHint", "Each group appears as a folder in the dock; a click unfolds its buttons. Assign buttons with the group field in the button list on the right.");
+            UI(entries, "GroupName", "Group name");
+            UI(entries, "AddGroup", "Add group");
+            UI(entries, "RemoveGroup", "Remove group");
+            UI(entries, "NewGroup", "Group");
+            UI(entries, "NoGroup", "No group");
+            UI(entries, "AssignGroup", "Change group");
+            UI(entries, "Rename", "Rename");
+            UI(entries, "LeftLauncherShort", "Left launcher");
+            UI(entries, "RightLauncherShort", "Right launcher");
+            UI(entries, "FolderLetters", "Letters of the group name shown on the folder (0–7)");
             return entries;
         }
 

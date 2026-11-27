@@ -67,6 +67,23 @@ namespace ModButtonManager.Localization
             { "Show button count", "Pokaż liczbę przycisków" },
             { "Show the number of collected mod buttons on the launcher buttons.", "Wyświetla liczbę zebranych przycisków modów na przyciskach zbiorczych." },
             { "Above", "W górę" },
+            { "List view", "Widok listy" },
+            { "Show the collected buttons as a list with icon and name. Each column holds up to 10 entries.", "Pokazuje zebrane przyciski jako listę z ikoną i nazwą. Każda kolumna mieści do 10 pozycji." },
+            { "Mark open mod windows", "Oznaczaj otwarte okna modów" },
+            { "Show a dot on buttons whose mod window is open, and the number of open windows on the closed launcher. Works when the mod marks its button as active.", "Pokazuje kropkę na przyciskach, których okno moda jest otwarte, a na zamkniętym przycisku zbiorczym liczbę otwartych okien. Działa, jeśli mod oznacza swój przycisk jako aktywny." },
+            { "Open mod windows", "Otwarte okna modów" },
+            { "Groups", "Grupy" },
+            { "Each group appears as a folder in the dock; a click unfolds its buttons. Assign buttons with the group field in the button list on the right.", "Każda grupa pojawia się w doku jako folder; kliknięcie rozwija jej przyciski. Przyciski przypisuje się polem grupy na liście przycisków po prawej." },
+            { "Group name", "Nazwa grupy" },
+            { "Add group", "Dodaj grupę" },
+            { "Remove group", "Usuń grupę" },
+            { "Group", "Grupa" },
+            { "No group", "Brak grupy" },
+            { "Change group", "Zmień grupę" },
+            { "Rename", "Zmień nazwę" },
+            { "Letters of the group name shown on the folder (0–7)", "Litery nazwy grupy wyświetlane na folderze (0–7)" },
+            { "Left launcher", "Lewy przycisk zbiorczy" },
+            { "Right launcher", "Prawy przycisk zbiorczy" },
         };
     }
 }

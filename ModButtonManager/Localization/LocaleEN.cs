@@ -67,6 +67,23 @@ namespace ModButtonManager.Localization
             { "Show button count", "Show button count" },
             { "Show the number of collected mod buttons on the launcher buttons.", "Show the number of collected mod buttons on the launcher buttons." },
             { "Above", "Above" },
+            { "List view", "List view" },
+            { "Show the collected buttons as a list with icon and name. Each column holds up to 10 entries.", "Show the collected buttons as a list with icon and name. Each column holds up to 10 entries." },
+            { "Mark open mod windows", "Mark open mod windows" },
+            { "Show a dot on buttons whose mod window is open, and the number of open windows on the closed launcher. Works when the mod marks its button as active.", "Show a dot on buttons whose mod window is open, and the number of open windows on the closed launcher. Works when the mod marks its button as active." },
+            { "Open mod windows", "Open mod windows" },
+            { "Groups", "Groups" },
+            { "Each group appears as a folder in the dock; a click unfolds its buttons. Assign buttons with the group field in the button list on the right.", "Each group appears as a folder in the dock; a click unfolds its buttons. Assign buttons with the group field in the button list on the right." },
+            { "Group name", "Group name" },
+            { "Add group", "Add group" },
+            { "Remove group", "Remove group" },
+            { "Group", "Group" },
+            { "No group", "No group" },
+            { "Change group", "Change group" },
+            { "Rename", "Rename" },
+            { "Letters of the group name shown on the folder (0–7)", "Letters of the group name shown on the folder (0–7)" },
+            { "Left launcher", "Left launcher" },
+            { "Right launcher", "Right launcher" },
         };
     }
 }

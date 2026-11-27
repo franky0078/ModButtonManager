@@ -67,6 +67,23 @@ namespace ModButtonManager.Localization
             { "Show button count", "Mostrar quantidade de botões" },
             { "Show the number of collected mod buttons on the launcher buttons.", "Mostra nos botões agrupadores a quantidade de botões de mods reunidos." },
             { "Above", "Acima" },
+            { "List view", "Visualização em lista" },
+            { "Show the collected buttons as a list with icon and name. Each column holds up to 10 entries.", "Mostra os botões agrupados como uma lista com ícone e nome. Cada coluna comporta até 10 itens." },
+            { "Mark open mod windows", "Marcar janelas de mods abertas" },
+            { "Show a dot on buttons whose mod window is open, and the number of open windows on the closed launcher. Works when the mod marks its button as active.", "Mostra um ponto nos botões cuja janela do mod está aberta e, no botão agrupador fechado, o número de janelas abertas. Funciona se o mod marcar seu botão como ativo." },
+            { "Open mod windows", "Janelas de mods abertas" },
+            { "Groups", "Grupos" },
+            { "Each group appears as a folder in the dock; a click unfolds its buttons. Assign buttons with the group field in the button list on the right.", "Cada grupo aparece como uma pasta no painel; um clique abre seus botões. Atribua os botões com o campo de grupo na lista de botões à direita." },
+            { "Group name", "Nome do grupo" },
+            { "Add group", "Adicionar grupo" },
+            { "Remove group", "Remover grupo" },
+            { "Group", "Grupo" },
+            { "No group", "Sem grupo" },
+            { "Change group", "Trocar grupo" },
+            { "Rename", "Renomear" },
+            { "Letters of the group name shown on the folder (0–7)", "Letras do nome do grupo exibidas na pasta (0–7)" },
+            { "Left launcher", "Botão agrupador esquerdo" },
+            { "Right launcher", "Botão agrupador direito" },
         };
     }
 }

@@ -50,7 +50,8 @@
 .mbm-launcher svg { width: 28rem; height: 28rem; }
 .mbm-badge {
     position: absolute; right: -4rem; bottom: -4rem; min-width: 17rem; height: 17rem;
-    line-height: 17rem; padding: 0 2rem; font-size: 10rem; background: #142432; border-radius: 9rem;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 3rem; font-size: 10rem; line-height: 10rem; background: #142432; border-radius: 9rem;
 }
 .mbm-controls { display: flex; align-items: center; height: 25rem; white-space: nowrap; }
 .mbm-controls button { min-width: 25rem; height: 25rem; margin-right: 3rem; padding: 0 4rem; }
@@ -58,39 +59,77 @@
 .mbm-controls svg { width: 16rem; height: 16rem; }
 /* The native cs2/ui Panel owns the window background, blur, header and close
    button. Do not paint an opaque custom backdrop over the game's panel. */
-.mbm-editor { width: 370rem; max-width: calc(100vw - 16rem); }
-.mbm-editor-body { padding: 12rem; max-height: calc(85vh - 56rem); overflow-y: auto; }
+.mbm-editor { width: 860rem; max-width: calc(100vw - 16rem); }
+/* Slim title bar; the game header has a generated class name. */
+.mbm-editor > *:first-child { height: 34rem !important; min-height: 34rem !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+.mbm-editor-title {
+    font-size: 16rem; line-height: 20rem; letter-spacing: 1.5rem; text-transform: uppercase;
+    white-space: nowrap;
+}
+.mbm-editor-body {
+    display: flex; align-items: stretch; padding: 10rem 12rem 12rem; overflow: hidden;
+}
+.mbm-column { display: flex; flex-direction: column; height: 100%; }
+.mbm-settings { width: 336rem; flex-shrink: 0; padding-right: 16rem; border-right: 1rem solid rgba(82, 113, 138, 0.8); }
+.mbm-buttons { width: 499rem; flex-shrink: 0; padding-left: 16rem; }
+.mbm-editor .mbm-editor-body button { font-size: 13rem; }
 .mbm-editor button.mbm-check {
-    display: flex; align-items: center; width: 100%; min-height: 27rem;
-    padding: 3rem 0; border: 0; border-radius: 3rem;
+    display: flex; align-items: center; width: 100%; min-height: 25rem;
+    padding: 1rem 0; border: 0; border-radius: 3rem;
     background: transparent; text-align: left; color: #fff;
 }
-.mbm-editor .mbm-editor-body button.mbm-check { font-size: 13rem; }
+.mbm-editor .mbm-editor-body button.mbm-check { font-size: 13.5rem; }
 .mbm-editor button.mbm-check:hover { background: rgba(76, 188, 226, 0.16); }
 .mbm-check-box {
     display: flex; justify-content: center; align-items: center;
     width: 16rem; height: 16rem; min-width: 16rem; flex-shrink: 0;
-    margin-right: 9rem; border: 1rem solid rgba(255, 255, 255, 0.8); border-radius: 2rem;
+    margin-right: 8rem; border: 1rem solid rgba(255, 255, 255, 0.8); border-radius: 2rem;
     background: rgba(16, 29, 35, 0.85); color: #fff;
 }
 .mbm-check[aria-checked="true"] .mbm-check-box { background: #50a0be; }
-.mbm-check-box svg { width: 16rem; height: 16rem; }
+.mbm-check-box svg { width: 15rem; height: 15rem; }
 .mbm-check-text { min-width: 0; }
-.mbm-option { display: flex; align-items: center; justify-content: space-between; margin: 9rem 0; }
-.mbm-choices { display: flex; }
-.mbm-row-choices { flex-wrap: wrap; justify-content: flex-end; width: 180rem; flex-shrink: 0; }
-.mbm-row-choices button { margin-bottom: 4rem; }
-.mbm-direction-choices { flex-wrap: wrap; justify-content: flex-end; max-width: 238rem; }
-.mbm-direction-choices button { margin-bottom: 4rem; }
-.mbm-choices button { padding: 5rem 8rem; min-width: 30rem; margin-left: 4rem; font-size: 12rem; }
-.mbm-selection-title { margin-top: 12rem; border-top: 1rem solid #52718a; padding-top: 10rem; font-weight: bold; }
-.mbm-hint { font-size: 12rem; line-height: 17rem; color: #bdcddd; margin: 6rem 0 9rem; }
-.mbm-list { height: 210rem; min-height: 100rem; flex-shrink: 0; }
-.mbm-editor button.mbm-item { padding: 4rem; border-radius: 3rem; }
+.mbm-option { display: flex; align-items: center; justify-content: space-between; margin: 5rem 0; font-size: 13.5rem; }
+.mbm-choices { display: flex; align-items: center; }
+.mbm-editor .mbm-editor-body .mbm-choices button {
+    height: 25rem; min-width: 26rem; margin-left: 3rem; padding: 0 7rem; font-size: 12.5rem;
+}
+.mbm-editor .mbm-editor-body .mbm-choices button.mbm-arrow {
+    display: flex; align-items: center; justify-content: center; width: 27rem; padding: 0;
+}
+.mbm-stepper-value {
+    display: flex; align-items: center; justify-content: center;
+    width: 26rem; height: 25rem; margin-left: 3rem; font-size: 13.5rem;
+}
+.mbm-section-title {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 8rem; padding-top: 6rem; border-top: 1rem solid #52718a;
+    font-size: 13.5rem; font-weight: bold;
+}
+.mbm-buttons > .mbm-section-title:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.mbm-info {
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    width: 17rem; height: 17rem; border-radius: 9rem; border: 1rem solid #8fb3cc;
+    font-size: 11rem; font-weight: bold; color: #cfe3f2; cursor: help;
+}
+.mbm-hint { font-size: 12rem; line-height: 16rem; color: #bdcddd; margin: 4rem 0; }
+.mbm-list { flex: 1 1 0; min-height: 80rem; margin-top: 4rem; }
+.mbm-group-list { flex: 1 1 0; min-height: 40rem; margin-top: 2rem; }
+.mbm-fill { flex-shrink: 0; overflow: hidden; margin-top: 3rem; }
+.mbm-fill > .mbm-list, .mbm-fill > .mbm-group-list { height: 100%; min-height: 0; margin-top: 0; flex: none; }
+.mbm-editor button.mbm-item { padding: 1rem 3rem; border-radius: 3rem; }
 
 .mbm-item .mbm-check-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mbm-buttons .mbm-item .mbm-check-text { width: 292rem; max-width: 292rem; }
+.mbm-editor button.mbm-item { overflow: hidden; }
 .mbm-unsupported { opacity: 0.5; }
-.mbm-reset { width: 100%; margin-top: 12rem; padding: 7rem; }
+.mbm-settings { position: relative; }
+.mbm-footer { display: flex; position: absolute; left: 0; right: 16rem; bottom: 0; height: 27rem; }
+.mbm-editor .mbm-editor-body button.mbm-small-button {
+    flex: 1; height: 27rem; padding: 0 6rem; font-size: 12.5rem;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.mbm-editor .mbm-editor-body button.mbm-small-button + button.mbm-small-button { margin-left: 4rem; }
 
 [data-mbm-reordering="true"] {
     outline: 2rem dashed #78c8ff !important;
@@ -109,3 +148,82 @@
     box-shadow: 0 5rem 16rem rgba(0, 0, 0, 0.65);
 }
 .mbm-drag-preview * { pointer-events: none !important; }
+
+
+.mbm-active-dot {
+    display: none; position: absolute; top: -2rem; right: -2rem;
+    width: 9rem; height: 9rem; border-radius: 5rem;
+    background: #7be08f; box-shadow: 0 0 0 1rem #142432;
+    pointer-events: none;
+}
+[data-mbm-active="true"] > .mbm-active-dot { display: block; }
+[data-mbm-hoverable="true"]:hover > .mbm-active-dot { box-shadow: 0 0 0 1rem #142432 !important; }
+.mbm-active-badge {
+    position: absolute; right: -4rem; top: -4rem; min-width: 15rem; height: 15rem;
+    display: flex; align-items: center; justify-content: center;
+    line-height: 10rem; padding: 0 3rem; font-size: 10rem; text-align: center;
+    color: #142432; background: #7be08f; border-radius: 8rem;
+}
+
+.mbm-label {
+    position: absolute; left: 100%; top: 50%; margin-left: 6rem; margin-top: -12rem;
+    width: 140rem; height: 24rem; line-height: 24rem; padding: 0 7rem;
+    font-size: 13rem; color: #edf6ff; background: rgba(20, 36, 50, 0.88); border-radius: 4rem;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left;
+}
+
+.mbm-row { display: flex; align-items: center; margin: 2rem 0; }
+.mbm-entry { margin-right: 8rem; }
+.mbm-editor .mbm-row button.mbm-check { flex: 1; width: auto; min-width: 0; }
+.mbm-editor .mbm-editor-body button.mbm-chip {
+    display: flex; align-items: center; flex-shrink: 0; width: 118rem; height: 23rem;
+    margin-left: 4rem; padding: 0 5rem; font-size: 12.5rem; overflow: hidden;
+}
+.mbm-chip span { width: 90rem; margin-left: 4rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.mbm-editor .mbm-editor-body button.mbm-chip-empty { color: #9fb4c6; background: transparent; border-style: dashed; }
+.mbm-count {
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    width: 26rem; height: 22rem; margin-left: 4rem; font-size: 12.5rem; line-height: 12rem; background: #142432; border-radius: 10rem;
+}
+.mbm-picker { display: flex; flex-wrap: wrap; padding: 2rem 0 4rem 21rem; }
+.mbm-editor .mbm-editor-body .mbm-picker button {
+    height: 23rem; margin: 2rem 3rem 0 0; padding: 0 6rem; font-size: 12.5rem; max-width: 120rem;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.mbm-editor .mbm-editor-body button.mbm-icon-button {
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    width: 23rem; height: 23rem; margin-left: 4rem; padding: 0;
+}
+.mbm-icon-button svg { width: 14rem; height: 14rem; }
+.mbm-editor .mbm-input, .mbm-ui .mbm-editor input.mbm-input {
+    flex: 1; width: 240rem; min-width: 0; height: 25rem; padding: 0 6rem; font-size: 13.5rem;
+    color: #fff; background: rgba(16, 29, 35, 0.85);
+    border: 1rem solid #52718a; border-radius: 3rem;
+}
+.mbm-editor .mbm-input:focus { border-color: #75dcff; }
+.mbm-item-active .mbm-check-text { color: #9ff0b0; }
+
+.mbm-ui button.mbm-folder {
+    position: fixed; z-index: -1; pointer-events: auto;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0; border: 0; border-radius: 7rem; color: #fff;
+    background-color: rgba(76, 188, 226, 0.95);
+}
+.mbm-ui button.mbm-folder:hover { background-color: rgba(95, 201, 235, 0.95); }
+.mbm-ui button.mbm-folder.mbm-selected { background-color: rgba(95, 201, 235, 0.95); outline: 2rem solid #fff; outline-offset: 2rem; }
+.mbm-folder-icon { width: 18rem; height: 18rem; flex-shrink: 0; }
+.mbm-folder-plain .mbm-folder-icon { width: 26rem; height: 26rem; }
+.mbm-folder-text {
+    display: flex; justify-content: center; align-self: stretch;
+    margin-top: 1rem; padding: 0 1rem; font-size: 10rem; line-height: 12rem; font-weight: bold;
+    text-align: center; white-space: nowrap; overflow: hidden;
+}
+.mbm-folder-text-6 { font-size: 8.5rem; }
+.mbm-folder-text-7 { font-size: 7.5rem; }
+.mbm-active-dot.mbm-visible { display: block; }
+.mbm-settings .mbm-row .mbm-input, .mbm-ui .mbm-settings .mbm-row input.mbm-input { flex: 0 0 auto; width: 170rem; }
+.mbm-letters { margin-left: 4rem; flex-shrink: 0; }
+.mbm-editor .mbm-editor-body .mbm-letters button { width: 23rem; min-width: 23rem; margin-left: 2rem; padding: 0; }
+.mbm-letters .mbm-stepper-value { width: 22rem; margin-left: 2rem; }
+.mbm-folder .mbm-badge { top: -5rem; bottom: auto; }
+.mbm-folder .mbm-active-dot { left: -2rem; right: auto; }

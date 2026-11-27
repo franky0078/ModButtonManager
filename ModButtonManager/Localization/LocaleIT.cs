@@ -67,6 +67,23 @@ namespace ModButtonManager.Localization
             { "Show button count", "Mostra il numero di pulsanti" },
             { "Show the number of collected mod buttons on the launcher buttons.", "Mostra il numero di pulsanti delle mod raggruppati sui pulsanti di avvio." },
             { "Above", "Sopra" },
+            { "List view", "Vista elenco" },
+            { "Show the collected buttons as a list with icon and name. Each column holds up to 10 entries.", "Mostra i pulsanti raccolti come elenco con icona e nome. Ogni colonna contiene fino a 10 voci." },
+            { "Mark open mod windows", "Segnala le finestre delle mod aperte" },
+            { "Show a dot on buttons whose mod window is open, and the number of open windows on the closed launcher. Works when the mod marks its button as active.", "Mostra un punto sui pulsanti la cui finestra della mod è aperta e, sul pulsante di raccolta chiuso, il numero di finestre aperte. Funziona se la mod contrassegna il proprio pulsante come attivo." },
+            { "Open mod windows", "Finestre delle mod aperte" },
+            { "Groups", "Gruppi" },
+            { "Each group appears as a folder in the dock; a click unfolds its buttons. Assign buttons with the group field in the button list on the right.", "Ogni gruppo compare come cartella nel gestore; un clic ne apre i pulsanti. Assegna i pulsanti con il campo del gruppo nell’elenco dei pulsanti a destra." },
+            { "Group name", "Nome del gruppo" },
+            { "Add group", "Aggiungi gruppo" },
+            { "Remove group", "Rimuovi gruppo" },
+            { "Group", "Gruppo" },
+            { "No group", "Nessun gruppo" },
+            { "Change group", "Cambia gruppo" },
+            { "Rename", "Rinomina" },
+            { "Letters of the group name shown on the folder (0–7)", "Lettere del nome del gruppo mostrate sulla cartella (0–7)" },
+            { "Left launcher", "Pulsante di raccolta sinistro" },
+            { "Right launcher", "Pulsante di raccolta destro" },
         };
     }
 }

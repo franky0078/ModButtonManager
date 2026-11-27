@@ -67,6 +67,23 @@ namespace ModButtonManager.Localization
             { "Show button count", "显示按钮数量" },
             { "Show the number of collected mod buttons on the launcher buttons.", "在汇总按钮上显示已汇总的模组按钮数量。" },
             { "Above", "向上" },
+            { "List view", "列表视图" },
+            { "Show the collected buttons as a list with icon and name. Each column holds up to 10 entries.", "以带图标和名称的列表显示汇总的按钮。每列最多 10 项。" },
+            { "Mark open mod windows", "标记已打开的模组窗口" },
+            { "Show a dot on buttons whose mod window is open, and the number of open windows on the closed launcher. Works when the mod marks its button as active.", "在模组窗口已打开的按钮上显示圆点，并在关闭的汇总按钮上显示已打开窗口的数量。需要模组将其按钮标记为激活状态。" },
+            { "Open mod windows", "已打开的模组窗口" },
+            { "Groups", "分组" },
+            { "Each group appears as a folder in the dock; a click unfolds its buttons. Assign buttons with the group field in the button list on the right.", "每个分组在按钮栏中显示为一个文件夹，点击即可展开其中的按钮。在右侧按钮列表中通过分组栏分配按钮。" },
+            { "Group name", "分组名称" },
+            { "Add group", "添加分组" },
+            { "Remove group", "删除分组" },
+            { "Group", "分组" },
+            { "No group", "无分组" },
+            { "Change group", "更改分组" },
+            { "Rename", "重命名" },
+            { "Letters of the group name shown on the folder (0–7)", "文件夹上显示的分组名称字数（0–7）" },
+            { "Left launcher", "左侧汇总按钮" },
+            { "Right launcher", "右侧汇总按钮" },
         };
     }
 }

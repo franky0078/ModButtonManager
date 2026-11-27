@@ -67,6 +67,23 @@ namespace ModButtonManager.Localization
             { "Show button count", "버튼 개수 표시" },
             { "Show the number of collected mod buttons on the launcher buttons.", "모음 버튼에 모은 모드 버튼의 개수를 표시합니다." },
             { "Above", "위" },
+            { "List view", "목록 보기" },
+            { "Show the collected buttons as a list with icon and name. Each column holds up to 10 entries.", "모은 버튼을 아이콘과 이름이 있는 목록으로 표시합니다. 각 열에는 최대 10개 항목이 들어갑니다." },
+            { "Mark open mod windows", "열린 모드 창 표시" },
+            { "Show a dot on buttons whose mod window is open, and the number of open windows on the closed launcher. Works when the mod marks its button as active.", "모드 창이 열려 있는 버튼에 점을 표시하고, 닫힌 모음 버튼에는 열린 창의 수를 표시합니다. 모드가 버튼을 활성으로 표시하는 경우에 작동합니다." },
+            { "Open mod windows", "열린 모드 창" },
+            { "Groups", "그룹" },
+            { "Each group appears as a folder in the dock; a click unfolds its buttons. Assign buttons with the group field in the button list on the right.", "각 그룹은 독에 폴더로 표시되며, 클릭하면 버튼이 펼쳐집니다. 오른쪽 버튼 목록의 그룹 칸에서 버튼을 지정합니다." },
+            { "Group name", "그룹 이름" },
+            { "Add group", "그룹 추가" },
+            { "Remove group", "그룹 삭제" },
+            { "Group", "그룹" },
+            { "No group", "그룹 없음" },
+            { "Change group", "그룹 변경" },
+            { "Rename", "이름 변경" },
+            { "Letters of the group name shown on the folder (0–7)", "폴더에 표시할 그룹 이름 글자 수 (0–7)" },
+            { "Left launcher", "왼쪽 모음 버튼" },
+            { "Right launcher", "오른쪽 모음 버튼" },
         };
     }
 }

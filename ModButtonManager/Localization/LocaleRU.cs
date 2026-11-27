@@ -67,6 +67,23 @@ namespace ModButtonManager.Localization
             { "Show button count", "Показывать число кнопок" },
             { "Show the number of collected mod buttons on the launcher buttons.", "Показывает на каждой кнопке группы количество собранных в ней кнопок модов." },
             { "Above", "Вверх" },
+            { "List view", "Вид списком" },
+            { "Show the collected buttons as a list with icon and name. Each column holds up to 10 entries.", "Показывает собранные кнопки списком со значком и названием. В каждом столбце до 10 записей." },
+            { "Mark open mod windows", "Отмечать открытые окна модов" },
+            { "Show a dot on buttons whose mod window is open, and the number of open windows on the closed launcher. Works when the mod marks its button as active.", "Показывает точку на кнопках, у которых открыто окно мода, а на закрытой кнопке — число открытых окон. Работает, если мод помечает свою кнопку как активную." },
+            { "Open mod windows", "Открытые окна модов" },
+            { "Groups", "Группы" },
+            { "Each group appears as a folder in the dock; a click unfolds its buttons. Assign buttons with the group field in the button list on the right.", "Каждая группа отображается на панели как папка; щелчок раскрывает её кнопки. Назначайте кнопки с помощью поля группы в списке кнопок справа." },
+            { "Group name", "Название группы" },
+            { "Add group", "Добавить группу" },
+            { "Remove group", "Удалить группу" },
+            { "Group", "Группа" },
+            { "No group", "Без группы" },
+            { "Change group", "Сменить группу" },
+            { "Rename", "Переименовать" },
+            { "Letters of the group name shown on the folder (0–7)", "Число букв названия группы на папке (0–7)" },
+            { "Left launcher", "Левая кнопка модов" },
+            { "Right launcher", "Правая кнопка модов" },
         };
     }
 }

@@ -67,6 +67,23 @@ namespace ModButtonManager.Localization
             { "Show button count", "Anzahl der Buttons anzeigen" },
             { "Show the number of collected mod buttons on the launcher buttons.", "Zeigt die Anzahl der zusammengefassten Mod-Buttons auf den Sammelbuttons an." },
             { "Above", "Nach oben" },
+            { "List view", "Listenansicht" },
+            { "Show the collected buttons as a list with icon and name. Each column holds up to 10 entries.", "Zeigt die zusammengefassten Buttons als Liste mit Symbol und Namen. Jede Spalte fasst bis zu 10 Einträge." },
+            { "Mark open mod windows", "Offene Mod-Fenster markieren" },
+            { "Show a dot on buttons whose mod window is open, and the number of open windows on the closed launcher. Works when the mod marks its button as active.", "Zeigt einen Punkt an Buttons, deren Mod-Fenster offen ist, und am geschlossenen Sammelbutton die Anzahl offener Fenster. Funktioniert, wenn die Mod ihren Button als aktiv kennzeichnet." },
+            { "Open mod windows", "Offene Mod-Fenster" },
+            { "Groups", "Gruppen" },
+            { "Each group appears as a folder in the dock; a click unfolds its buttons. Assign buttons with the group field in the button list on the right.", "Jede Gruppe erscheint als Ordner im Dock; ein Klick klappt ihre Buttons auf. Die Zuordnung erfolgt rechts in der Buttonliste über das Gruppenfeld." },
+            { "Group name", "Gruppenname" },
+            { "Add group", "Gruppe hinzufügen" },
+            { "Remove group", "Gruppe entfernen" },
+            { "Group", "Gruppe" },
+            { "No group", "Keine Gruppe" },
+            { "Change group", "Gruppe wechseln" },
+            { "Rename", "Umbenennen" },
+            { "Letters of the group name shown on the folder (0–7)", "Buchstaben des Gruppennamens auf dem Ordner (0–7)" },
+            { "Left launcher", "Linker Sammelbutton" },
+            { "Right launcher", "Rechter Sammelbutton" },
         };
     }
 }

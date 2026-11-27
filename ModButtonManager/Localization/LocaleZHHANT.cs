@@ -67,6 +67,23 @@ namespace ModButtonManager.Localization
             { "Show button count", "顯示按鈕數量" },
             { "Show the number of collected mod buttons on the launcher buttons.", "在群組按鈕上顯示該群組內的模組按鈕數量。" },
             { "Above", "向上" },
+            { "List view", "清單檢視" },
+            { "Show the collected buttons as a list with icon and name. Each column holds up to 10 entries.", "以帶有圖示和名稱的清單顯示收集的按鈕。每欄最多 10 項。" },
+            { "Mark open mod windows", "標示已開啟的模組視窗" },
+            { "Show a dot on buttons whose mod window is open, and the number of open windows on the closed launcher. Works when the mod marks its button as active.", "在模組視窗已開啟的按鈕上顯示圓點，並在關閉的群組按鈕上顯示已開啟視窗的數量。需要模組將其按鈕標示為啟用狀態。" },
+            { "Open mod windows", "已開啟的模組視窗" },
+            { "Groups", "分類" },
+            { "Each group appears as a folder in the dock; a click unfolds its buttons. Assign buttons with the group field in the button list on the right.", "每個分類會在按鈕列中顯示為資料夾，點擊即可展開其中的按鈕。在右側按鈕清單中透過分類欄位指派按鈕。" },
+            { "Group name", "分類名稱" },
+            { "Add group", "新增分類" },
+            { "Remove group", "移除分類" },
+            { "Group", "分類" },
+            { "No group", "無分類" },
+            { "Change group", "變更分類" },
+            { "Rename", "重新命名" },
+            { "Letters of the group name shown on the folder (0–7)", "資料夾上顯示的分類名稱字數（0–7）" },
+            { "Left launcher", "左側群組按鈕" },
+            { "Right launcher", "右側群組按鈕" },
         };
     }
 }

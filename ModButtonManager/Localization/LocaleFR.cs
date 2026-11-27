@@ -67,6 +67,23 @@ namespace ModButtonManager.Localization
             { "Show button count", "Afficher le nombre de boutons" },
             { "Show the number of collected mod buttons on the launcher buttons.", "Affiche le nombre de boutons de mods regroupés sur les boutons de lancement." },
             { "Above", "Au-dessus" },
+            { "List view", "Vue en liste" },
+            { "Show the collected buttons as a list with icon and name. Each column holds up to 10 entries.", "Affiche les boutons regroupés sous forme de liste avec icône et nom. Chaque colonne contient jusqu’à 10 entrées." },
+            { "Mark open mod windows", "Signaler les fenêtres de mods ouvertes" },
+            { "Show a dot on buttons whose mod window is open, and the number of open windows on the closed launcher. Works when the mod marks its button as active.", "Affiche un point sur les boutons dont la fenêtre de mod est ouverte, et le nombre de fenêtres ouvertes sur le bouton de regroupement fermé. Fonctionne si le mod marque son bouton comme actif." },
+            { "Open mod windows", "Fenêtres de mods ouvertes" },
+            { "Groups", "Groupes" },
+            { "Each group appears as a folder in the dock; a click unfolds its buttons. Assign buttons with the group field in the button list on the right.", "Chaque groupe apparaît comme un dossier dans le gestionnaire ; un clic déplie ses boutons. Attribuez les boutons avec le champ de groupe dans la liste des boutons à droite." },
+            { "Group name", "Nom du groupe" },
+            { "Add group", "Ajouter un groupe" },
+            { "Remove group", "Supprimer le groupe" },
+            { "Group", "Groupe" },
+            { "No group", "Aucun groupe" },
+            { "Change group", "Changer de groupe" },
+            { "Rename", "Renommer" },
+            { "Letters of the group name shown on the folder (0–7)", "Lettres du nom du groupe affichées sur le dossier (0–7)" },
+            { "Left launcher", "Bouton de regroupement gauche" },
+            { "Right launcher", "Bouton de regroupement droit" },
         };
     }
 }

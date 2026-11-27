@@ -13,17 +13,40 @@
 
 		Choose one button for all your mods or separate buttons for the left and right sides of the screen. Decide which buttons belong in the manager and keep the others in their original positions.
 
+
 		**Features**
 
 		- One shared launcher or separate left and right launchers.
-		- Independent opening directions: top, below, left or right.
-		- Arrange buttons in 10 rows.
-		- Menus stay open when clicking elsewhere.
+		- Independent opening directions: above, below, left or right.
+		- Arrange buttons in up to 10 rows.
+		- Group folders: create up to 8 groups and assign buttons to them. Each group appears as a folder in the dock and unfolds its buttons with a click.
+		- Folders show up to 7 letters of the group name (adjustable per group) and unfold beside or below the dock, depending on its position and opening direction.
+		- Open window indicator: a dot marks buttons whose mod window is open, and the closed launcher shows how many are open.
+		- Optional list view with icon and name. Buttons can be renamed.
 		- Move the launcher buttons freely and lock their positions in the options.
-		- Saved launcher positions, opening states and button selection.
+		- Saved launcher positions, opening states, groups and button selection.
 		- Page controls for larger button collections.
 		- Drag and Drop sorting in selection mode. Hold the left mouse button and drag an icon to change its position.
-		- Language support for all 12 in-game languages: English, German, French, Spanish (Spain), Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Simplified Chinese and Traditional Chinese
+		- Language support for all 12 in-game languages
+
+
+		**Dock settings**
+
+		Right-click a launcher to open its settings window below it.
+
+		On the left you find all options and your groups, on the right the list of buttons in the dock.
+
+		There you can include or exclude buttons, assign them to a group and rename them. If you move the window, it stays there until the game is closed.
+
+
+		**Groups and folders**
+
+		Add a group in the dock settings, then click the group field next to a button in the list and choose the group.
+
+		Use - and + next to a group to set how many letters of its name appear on the folder (0-7).
+
+		Selection mode always shows every button individually.
+
 
 		**Button selection**
 
@@ -33,11 +56,14 @@
 
 		Disable selection mode when finished. The previews disappear, leaving only your selected buttons in the manager.
 
+
 		**Controls**
 
 		- **Left-click** a launcher to open or close its menu.
+		- **Left-click** a folder to unfold or close its buttons.
 		- **Right-click** a launcher to open the settings.
 		- **Drag** a launcher to move it when its position is unlocked.
+
 
 		**Compatibility and Feedback**
 
@@ -59,19 +85,23 @@
     <Screenshot Value="Properties/Screenshot04.jpg" />
     <Screenshot Value="Properties/Screenshot05.jpg" />
 	<Screenshot Value="Properties/Screenshot06.jpg" />
-	<!--<Screenshot Value="Properties/Screenshot07.jpg" />
+	<Screenshot Value="Properties/Screenshot07.jpg" />
     <Screenshot Value="Properties/Screenshot08.jpg" />
-    <Screenshot Value="Properties/Screenshot09.jpg" />
-    <Screenshot Value="Properties/Screenshot10.jpg" />-->
+	<Screenshot Value="Properties/Screenshot09.jpg" />
+	<!--<Screenshot Value="Properties/Screenshot10.jpg" />-->
 	
     <Tag Value="Code Mod" />
-    <ModVersion Value="1.0.2" />
+    <ModVersion Value="1.1.0" />
     <GameVersion Value="1.6.*" />
     <ChangeLog>
 		Latest Changes:
 
-		- fixed tooltip dont disappear when hovering over a button in the manager
-		- fixed button hover state
+		- added group folders: create up to 8 groups in the dock settings and assign buttons to them
+		- folders show up to 7 letters of the group name (adjustable per group) and the button count
+		- folders unfold beside vertical docks and below or above horizontal docks, depending on position and opening direction
+		- added an optional list view with icon and name
+		- added button to rename app buttons
+		- added open window indicator
 	</ChangeLog>
     <AccessLevel Value="Public" />
 

@@ -1,10 +1,16 @@
-
+// Set to true to write the button detection diagnostics to the UI log.
+const MBM_DEBUG_LOG = false;
 const MANAGED = "data-mbm-managed";
 const HIDDEN = "data-mbm-hidden";
 const OWNED = [MANAGED, HIDDEN, "data-mbm-highlight", "data-mbm-excluded", "data-mbm-reordering"];
 const VARIABLES = ["--mbm-left", "--mbm-top"];
 const FORWARDED_EVENTS = ["mousedown", "mouseup", "click", "dblclick", "contextmenu"];
 const originalHoverBounds = new WeakMap();
+export const LIST_LABEL_WIDTH = 150;
+const LIST_ROWS = 10;
+const ACTIVE_ATTRIBUTES = ["aria-pressed", "aria-checked", "aria-selected"];
+// Mods mark an open window with a state class such as selected_xxxx or active.
+const ACTIVE_CLASS = /(?:^|[\s_-])(?:selected|active|toggled|checked)(?=$|[\s_-])/i;
 
 export function attached(element) {
     if (!element) return false;
@@ -51,6 +57,14 @@ function leaveAnchors(anchors, event) {
     const target = anchors.find(attached) ?? anchors[0];
     dispatchMouse(target, "mouseout", true, event);
     for (const anchor of anchors) dispatchMouse(anchor, "mouseleave", false, event);
+}
+
+export function isActive(button) {
+    for (const node of hoverAnchors(button)) {
+        if (ACTIVE_ATTRIBUTES.some(name => node.getAttribute?.(name) === "true")) return true;
+        if (ACTIVE_CLASS.test(node.getAttribute?.("class") || "")) return true;
+    }
+    return false;
 }
 
 export function hash(value) {
@@ -188,16 +202,16 @@ function nameFor(button, generic, index) {
     return `${generic} ${index + 1}${icon || className ? ` · ${icon || className}` : ""}`;
 }
 
-export function calculateLayout(anchor, count, direction, requestedRows, viewport, cell) {
+export function calculateLayout(anchor, count, direction, requestedRows, viewport, cell, cellWidth = cell) {
     const gap = Math.max(4, cell * 0.12);
     const margin = gap;
-    const screenColumns = Math.max(1, Math.floor((viewport.width - 2 * margin) / cell));
+    const screenColumns = Math.max(1, Math.floor((viewport.width - 2 * margin) / cellWidth));
     const rows = Math.max(1, Math.min(requestedRows, Math.floor((viewport.height - 2 * margin) / cell)));
     let maximumColumns = screenColumns;
     let resolvedDirection = direction;
     if (direction === 1 || direction === 2) {
         const available = direction === 1 ? viewport.width - anchor.right - gap - margin : anchor.left - gap - margin;
-        maximumColumns = Math.min(screenColumns, Math.floor(available / cell));
+        maximumColumns = Math.min(screenColumns, Math.floor(available / cellWidth));
         if (maximumColumns < 1 || (count > maximumColumns * rows && count <= screenColumns * rows)) {
             resolvedDirection = 0;
             maximumColumns = screenColumns;
@@ -205,8 +219,10 @@ export function calculateLayout(anchor, count, direction, requestedRows, viewpor
     }
     const capacity = Math.max(1, maximumColumns * rows);
     const columns = Math.min(maximumColumns, Math.max(1, Math.ceil(Math.min(count, capacity) / rows)));
-    const width = columns * cell;
-    const height = Math.min(rows, Math.max(1, count)) * cell;
+    const width = columns * cellWidth;
+    // Only filled rows count, otherwise an upward dock floats above the launcher.
+    const usedRows = Math.max(1, Math.ceil(Math.min(Math.max(1, count), capacity) / columns));
+    const height = usedRows * cell;
     let left = resolvedDirection === 1 ? anchor.right + gap :
         resolvedDirection === 2 ? anchor.left - gap - width : anchor.left;
     let top = resolvedDirection === 3 ? anchor.top - gap - height :
@@ -217,7 +233,56 @@ export function calculateLayout(anchor, count, direction, requestedRows, viewpor
         top = anchor.top - gap - height;
     left = Math.max(margin, Math.min(left, viewport.width - width - margin));
     top = Math.max(margin, Math.min(top, viewport.height - height - margin));
-    return { left, top, width, height, columns, rows, cell, capacity, pages: Math.max(1, Math.ceil(count / capacity)) };
+    return { left, top, width, height, columns, rows, usedRows, cell, cellWidth, capacity, direction: resolvedDirection,
+        pages: Math.max(1, Math.ceil(count / capacity)) };
+}
+
+// Vertical docks unfold a folder beside the dock, horizontal docks below or above it.
+export function calculateFolderLayout(slot, dock, count, direction, viewport, cell, cellWidth = cell) {
+    const gap = Math.max(4, cell * 0.12);
+    const margin = gap;
+    const vertical = dock.usedRows > dock.columns;
+    let columns, rows;
+    if (vertical) {
+        rows = Math.max(1, Math.min(count, Math.floor((viewport.height - 2 * margin) / cell)));
+        columns = Math.max(1, Math.ceil(count / rows));
+    } else {
+        columns = Math.max(1, Math.min(count, Math.floor((viewport.width - 2 * margin) / cellWidth)));
+        rows = Math.max(1, Math.ceil(count / columns));
+    }
+    const width = columns * cellWidth;
+    const height = rows * cell;
+    let left, top;
+    if (vertical) {
+        const roomRight = viewport.width - margin - (dock.left + dock.width + gap);
+        const roomLeft = dock.left - gap - margin;
+        const preferRight = direction === 1 ? true : direction === 2 ? false : roomRight >= roomLeft;
+        const right = preferRight ? roomRight >= width || roomRight >= roomLeft : !(roomLeft >= width || roomLeft >= roomRight);
+        left = right ? dock.left + dock.width + gap : dock.left - gap - width;
+        top = direction === 3 ? slot.top + cell - height : slot.top;
+    } else {
+        const roomBelow = viewport.height - margin - (dock.top + dock.height + gap);
+        const roomAbove = dock.top - gap - margin;
+        const preferBelow = direction === 0 ? true : direction === 3 ? false : roomBelow >= roomAbove;
+        const below = preferBelow ? roomBelow >= height || roomBelow >= roomAbove : !(roomAbove >= height || roomAbove >= roomBelow);
+        top = below ? dock.top + dock.height + gap : dock.top - gap - height;
+        left = direction === 2 ? slot.left + cellWidth - width : slot.left;
+    }
+    left = Math.max(margin, Math.min(left, viewport.width - width - margin));
+    top = Math.max(margin, Math.min(top, viewport.height - height - margin));
+    const at = index => vertical
+        ? { left: left + Math.floor(index / rows) * cellWidth, top: top + (index % rows) * cell }
+        : { left: left + (index % columns) * cellWidth, top: top + Math.floor(index / columns) * cell };
+    return { left, top, width, height, columns, rows, capacity: columns * rows, at, vertical };
+}
+
+export function parseMap(value) {
+    const result = new Map();
+    for (const entry of (value || "").split("|")) {
+        const split = entry.indexOf("=");
+        if (split > 0) result.set(entry.slice(0, split), entry.slice(split + 1));
+    }
+    return result;
 }
 
 export function parseOrder(value) {
@@ -581,6 +646,29 @@ export class DockController {
         return display;
     }
 
+    decorate(id, display, active, label) {
+        // preview() rebuilds the carrier's children, so re-attach the decorations.
+        const preview = this.previews.get(id);
+        if (!preview) return;
+        if (!preview.dot) {
+            preview.dot = document.createElement("span");
+            preview.dot.className = "mbm-active-dot";
+            preview.dot.setAttribute("aria-hidden", "true");
+        }
+        if (preview.dot.parentNode !== display.carrier) display.carrier.appendChild(preview.dot);
+        display.carrier.setAttribute("data-mbm-active", String(active));
+        if (label === null) {
+            preview.label?.parentNode?.removeChild(preview.label);
+            return;
+        }
+        if (!preview.label) {
+            preview.label = document.createElement("span");
+            preview.label.className = "mbm-label";
+        }
+        if (preview.label.textContent !== label) preview.label.textContent = label;
+        if (preview.label.parentNode !== display.carrier) display.carrier.appendChild(preview.label);
+    }
+
     placeButton(item, left, top, hidden) {
         this.own(item.carrier);
         item.carrier.setAttribute(MANAGED, "true");
@@ -681,16 +769,61 @@ export class DockController {
             return Math.max(max, rect.width, rect.height);
         }, 40 * scale);
         const cell = maximumSize + 8 * scale;
+        const listView = !!this.config.listView;
+        const cellWidth = listView ? cell + LIST_LABEL_WIDTH * scale : cell;
         const viewport = { width: window.innerWidth, height: window.innerHeight };
-        const layout = calculateLayout(anchor, collected.length, this.config.direction, this.config.rows, viewport, cell);
+        const rows = listView ? LIST_ROWS : this.config.rows;
+        const groups = parseMap(this.config.groups);
+        const groupCount = this.config.selecting ? 0 : Math.max(0, this.config.groupCount | 0);
+        const groupOf = item => {
+            const index = Number(groups.get(item.id));
+            return Number.isInteger(index) && index >= 0 && index < groupCount ? index : -1;
+        };
+        const members = new Map();
+        for (const item of collected) {
+            const index = groupOf(item);
+            if (index < 0) continue;
+            if (!members.has(index)) members.set(index, []);
+            members.get(index).push(item);
+        }
+        const entries = [...Array.from(members.keys()).sort((a, b) => a - b).map(folder => ({ folder })),
+            ...collected.filter(item => groupOf(item) < 0).map(item => ({ item }))];
+        const layout = calculateLayout(anchor, entries.length, this.config.direction, rows, viewport, cell, cellWidth);
         this.page = Math.min(this.page, layout.pages - 1);
         const start = this.page * layout.capacity;
-        collected.forEach((item, index) => {
+        const slots = new Map();
+        const folders = [];
+        entries.forEach((entry, index) => {
             const local = index - start;
+            if (local < 0 || local >= layout.capacity) return;
+            const slot = { left: layout.left + (local % layout.columns) * cellWidth,
+                top: layout.top + Math.floor(local / layout.columns) * cell };
+            if (entry.item) { slots.set(entry.item, slot); return; }
+            const folderItems = members.get(entry.folder);
+            folders.push({ index: entry.folder, count: folderItems.length,
+                left: slot.left + (cell - maximumSize) / 2, top: slot.top + (cell - maximumSize) / 2, size: maximumSize,
+                open: entry.folder === this.config.folder });
+            if (entry.folder !== this.config.folder) return;
+            const sub = calculateFolderLayout(slot, layout, folderItems.length, layout.direction, viewport, cell, cellWidth);
+            folderItems.slice(0, sub.capacity).forEach((item, position) => slots.set(item, sub.at(position)));
+        });
+        const names = parseMap(this.config.names);
+        let activeCount = 0;
+        const activeIds = new Set();
+        collected.forEach((item, index) => {
+            const original = originals[index];
+            const active = !!this.config.showActive && !excluded.has(item.id) && isActive(original.button);
+            if (active) { activeCount++; activeIds.add(item.id); }
+            this.decorate(item.id, item, active, listView ? names.get(item.id) || item.name : null);
+        });
+        for (const folder of folders)
+            folder.active = members.get(folder.index).some(item => activeIds.has(item.id));
+        collected.forEach((item, index) => {
+            const slot = slots.get(item);
             const rect = item.carrier.getBoundingClientRect();
-            const left = layout.left + (Math.max(0, local) % layout.columns) * cell + (cell - rect.width) / 2;
-            const top = layout.top + Math.floor(Math.max(0, local) / layout.columns) * cell + (cell - rect.height) / 2;
-            const hidden = !this.open || local < 0 || local >= layout.capacity;
+            const left = (slot ? slot.left : layout.left) + (cell - rect.width) / 2;
+            const top = (slot ? slot.top : layout.top) + (cell - rect.height) / 2;
+            const hidden = !this.open || !slot;
             if (this.hover?.preview.carrier === item.carrier &&
                 (hidden || Math.abs(left - rect.left) > 0.5 || Math.abs(top - rect.top) > 0.5)) this.endHover();
             this.placeButton(item, left, top, hidden);
@@ -716,8 +849,9 @@ export class DockController {
             this.own(carrier);
             carrier.setAttribute("data-mbm-highlight", "true");
         }
-        const view = { items: items.map(({ id, name, supported }) => ({ id, name, supported })),
-            excluded: this.config.excluded, count: included.length, page: this.page, pages: layout.pages,
+        const view = { items: items.map(({ id, name, supported }) => ({ id, name, supported, active: activeIds.has(id) })),
+            excluded: this.config.excluded, count: included.length, active: activeCount, page: this.page, pages: layout.pages,
+            folders: this.open ? folders : [], listView,
             detection: { scopes: scopes.length, candidates, found: items.length,
                 supported: items.filter(item => item.supported).length } };
         this.appliedStyles.clear();
@@ -725,7 +859,7 @@ export class DockController {
         const snapshot = JSON.stringify(view);
         if (snapshot !== this.snapshot) { this.snapshot = snapshot; this.onChange(view); }
         const diagnostics = JSON.stringify(view.detection);
-        if (diagnostics !== this.diagnostics) {
+        if (MBM_DEBUG_LOG && diagnostics !== this.diagnostics) {
             this.diagnostics = diagnostics;
             console.log("[ModButtonManager] Detection " + (this.config.source || "all") + " " + diagnostics);
         }

@@ -39,7 +39,8 @@ for (const code of ["EN", "DE", "FR", "IT", "ES", "JA", "KO", "PL", "PTBR", "RU"
 const metadata = JSON.parse(fs.readFileSync(path.join(root, "mod.json"), "utf8"));
 const core = fs.readFileSync(path.join(root, "src/dock.mjs"), "utf8").replace(/^export /gm, "");
 const entry = fs.readFileSync(path.join(root, "src/index.mjs"), "utf8")
-    .replace('import { DockController, nearest } from "./dock.mjs";', core);
+    .replace(/^import \{[^}]*\} from "\.\/dock\.mjs";$/m, () => core);
+if (/from "\.\/dock\.mjs"/.test(entry)) throw new Error("dock.mjs import was not inlined.");
 const banner = `/**\n * Cities: Skylines II UI Module\n *\n * Id: ${metadata.id}\n * Author: ${metadata.author}\n * Version: ${metadata.version}\n * Dependencies: ${metadata.dependencies.join(",")}\n */\n`;
 const outputs = [path.join(root, "build")];
 // Matches the SDK's local Mods deployment folder, as in the existing mods.
