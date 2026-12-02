@@ -92,16 +92,11 @@
 	
     <Tag Value="Code Mod" />
     <ModVersion Value="1.1.0" />
-    <GameVersion Value="1.6.*" />
+    <GameVersion Value="1.7.*" />
     <ChangeLog>
 		Latest Changes:
 
-		- added group folders: create up to 8 groups in the dock settings and assign buttons to them
-		- folders show up to 7 letters of the group name (adjustable per group) and the button count
-		- folders unfold beside vertical docks and below or above horizontal docks, depending on position and opening direction
-		- added an optional list view with icon and name
-		- added button to rename app buttons
-		- added open window indicator
+		- update for patch 1.7.0f
 	</ChangeLog>
     <AccessLevel Value="Public" />
 

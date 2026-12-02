@@ -34,7 +34,7 @@ namespace ModButtonManager
             GameManager.instance.localizationManager.AddSource("zh-HANS", new LocaleZHHANS(Settings));
             GameManager.instance.localizationManager.AddSource("zh-HANT", new LocaleZHHANT(Settings));
             updateSystem.UpdateAt<DockUISystem>(SystemUpdatePhase.UIUpdate);
-            Log.Info($"Mod Button Manager {Version} loaded (experimental).");
+            Log.Info($"Mod Button Manager {Version} loaded.");
         }
 
         public void OnDispose()
