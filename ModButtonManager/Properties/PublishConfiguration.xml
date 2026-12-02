@@ -91,7 +91,7 @@
 	<!--<Screenshot Value="Properties/Screenshot10.jpg" />-->
 	
     <Tag Value="Code Mod" />
-    <ModVersion Value="1.1.0" />
+    <ModVersion Value="1.1.1" />
     <GameVersion Value="1.7.*" />
     <ChangeLog>
 		Latest Changes:
